@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-123620-2914-DikoMazakSixRegularECDIndex",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a finite connected simple $6$-regular graph that admits an even cycle decomposition and has even cycle decomposition index at least $5$?",
+          "title": "Diko–Mazák Question 2 on the even cycle decomposition index of 6-regular graphs",
+          "value": "An affirmative answer gives a 6-regular graph whose minimum palette size is at least two above the degree lower bound of three."
+        },
+        "zh": {
+          "statement": "是否存在有限连通的六正则简单图，既有偶圈分解，又具有至少为 $5$ 的偶圈分解指数？",
+          "title": "Diko–Mazák 问题 2 的六正则子问：偶圈分解指数",
+          "value": "一个肯定答案将给出六正则图，其偶圈分解所需的最少颜色数比度数给出的下界三至少多二。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alex Diko",
+          "Ján Mazák"
+        ],
+        "locator": "arXiv:2611.41240v1, §4, p. 9, Question 2, degree-six case. Definitions in §1, pp. 1–2.",
+        "path": "README.md",
+        "prior_credit": "Diko and Mazák posed the question. The TrureTuring archive records an affirmative answer for degree six. Its formal result exhibits a graph on 138 vertices admitting a five-color even cycle decomposition and rules out every four-color decomposition of that graph.",
+        "revision": "107a3303f72135e9705db40c78fee7d8f3d0e815",
+        "sha256": "3f1f32e4269771ca8735934702188e5f696afae100f893f0520857c95d1e916f"
+      },
+      "state": "preparing",
+      "target_digest": "5bdbdb6b040395deec462467438d644fcca7b5e1c0e26a3072ef7e0198750484"
+    }
+  }
 }
