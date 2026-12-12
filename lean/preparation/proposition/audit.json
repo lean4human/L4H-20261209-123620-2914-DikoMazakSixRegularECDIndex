@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Connectedness and exact degree six require at least seven vertices. The even edge count implied by the partition forces even order, so a witness has at least eight vertices.",
+      "clause": "finite-witness",
+      "conclusion": "The target asks for an example of the specified type, as the opening existential question requires.",
+      "definitions": "The finite vertex type permits a relabelling of every graph by its order, without requiring any particular order.",
+      "dependencies": "The graph representation uses a finite type, finite sets and a decidable adjacency relation from Mathlib.",
+      "hypotheses": "The later conjuncts require the same chosen graph to be simple, connected and six-regular.",
+      "nonvacuity": "The existential binder demands one actual graph satisfying every subsequent conjunct.",
+      "quantifiers": "One natural number, one edge set, one graph and one adjacency decision procedure are chosen existentially.",
+      "scope_and_credit": "Diko and Mazák formulate the original existence question on page nine. The finite graph context appears in Sections One and Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Swapping the endpoints gives the same stored pair, and equal endpoints cannot occur in the set.",
+      "clause": "simple-undirected",
+      "conclusion": "The graph whose degrees are checked is exactly the graph whose edges enter the cycle partition.",
+      "definitions": "SimpleGraph supplies symmetry and irreflexivity. Ordered endpoint pairs in a finite set encode each edge once.",
+      "dependencies": "Mathlib supplies symmetry and irreflexivity of simple graph adjacency. The local ordered-edge definition picks the same pair in either orientation.",
+      "hypotheses": "Strict ordering excludes loops from the stored edge set. The adjacency equivalence ties the set to the graph.",
+      "nonvacuity": "Every adjacency is represented and every stored edge is an adjacency, so no extraneous edges can supply a partition.",
+      "quantifiers": "Every stored edge is normalized, and every pair of vertices is checked against graph adjacency in both directions.",
+      "scope_and_credit": "Page one permits parallel edges in general. Question Two on page nine specifies simple graphs for both cases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A graph with one vertex can be connected, but cannot meet the degree condition. The empty graph is excluded.",
+      "clause": "connected-graph",
+      "conclusion": "An admissible witness has all vertices in one component, as the paper’s standing convention specifies.",
+      "definitions": "Mathlib connectedness requires a nonempty graph in which any two vertices are joined by a walk.",
+      "dependencies": "Mathlib SimpleGraph connectedness is applied directly to the graph on the finite vertex type.",
+      "hypotheses": "The graph satisfies ordinary connectedness together with the independent six-regularity conjunct.",
+      "nonvacuity": "This conjunct prevents a witness from being assembled from unrelated connected components.",
+      "quantifiers": "Connectedness is imposed on the single graph chosen by the existential binder.",
+      "scope_and_credit": "The authors explicitly confine the discussion to connected graphs on page one. Question One separately specifies two-vertex-connectivity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vertex cannot count itself or count a neighbour twice. The equality enforces exactly six distinct others.",
+      "clause": "six-regular",
+      "conclusion": "Every vertex has degree exactly six, so the witness belongs to the degree-six arm.",
+      "definitions": "In a finite simple graph, the number of distinct neighbours equals its degree at a vertex.",
+      "dependencies": "The Mathlib neighbour finset is computed from the same adjacency relation that defines the edge set.",
+      "hypotheses": "The finite vertex type and the chosen decidable adjacency make the neighbour finset available.",
+      "nonvacuity": "Connectedness ensures the universal degree test has at least one vertex and forces a nonempty edge set.",
+      "quantifiers": "The degree condition applies to every vertex of the chosen graph.",
+      "scope_and_credit": "Page nine pairs degree six with the threshold of five through the explicit word respectively.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length is four plus a natural number with an evenness test. In a simple graph the shortest even cycle has length four.",
+      "clause": "even-simple-cycles",
+      "conclusion": "Each word specifies a connected two-regular subgraph of even length, and every even simple cycle admits such a word.",
+      "definitions": "The rotation joins each vertex to its successor, including the last to the first. Injectivity makes the cyclic word simple.",
+      "dependencies": "The encoding uses natural-number parity and the Mathlib finite rotation on the ordered cycle positions.",
+      "hypotheses": "The graph is simple, and every successor edge belongs to the graph through the exact coverage condition.",
+      "nonvacuity": "Injectivity and the minimum length require at least four distinct vertices for each cycle in the family.",
+      "quantifiers": "A finite number of cycles is chosen, and each indexed cyclic word must be even in length and injective.",
+      "scope_and_credit": "Page one defines cycles and even length. Page two explicitly notes the minimum length of four in a simple graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty family has an empty union. The connected six-regular witness has edges and therefore needs a nonempty family.",
+      "clause": "edge-partition",
+      "conclusion": "Each graph edge lies in exactly one selected cycle and every selected cycle edge lies in the graph.",
+      "definitions": "Equality enforces that all and only graph edges occur. Pairwise disjointness makes the cycle containing each edge unique.",
+      "dependencies": "Finite set union and disjointness are the only operations needed to turn the local cycle edges into a partition.",
+      "hypotheses": "The cycle edges and the graph edges use the same increasing-endpoint representation for undirected pairs.",
+      "nonvacuity": "Considering only a subset of the graph edges cannot satisfy the equality of the union with the full edge set.",
+      "quantifiers": "The union runs over every selected cycle, and disjointness applies to any two distinct indices.",
+      "scope_and_credit": "The authors specify on page one that every edge belongs to exactly one cycle of the decomposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The colour function may omit colours. For a zero-size palette it can exist only on an empty family.",
+      "clause": "palette-and-colours",
+      "conclusion": "Each colour class is a family of pairwise vertex-disjoint cycles, with overlaps allowed across different colours.",
+      "definitions": "The function from cycles to a finite palette assigns a single colour to each cycle. The image of the cyclic word is its vertex set.",
+      "dependencies": "The finitely indexed vertex sets and finite colour type give the local predicate its colour semantics.",
+      "hypotheses": "An exact cycle partition is required alongside the disjointness condition on the same family.",
+      "nonvacuity": "A nonempty graph requires cycles and therefore at least one used colour. Unused colours impose no extra condition.",
+      "quantifiers": "One colour is assigned to each cycle. Any pair of distinct cycles with equal assigned colours must be vertex-disjoint.",
+      "scope_and_credit": "Page two defines coloured decompositions and explicitly permits unused colour classes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Graphs with no even cycle decomposition fail this clause even though the paper conventionally assigns them infinite index.",
+      "clause": "decomposition-exists",
+      "conclusion": "The proposed graph admits an actual even cycle decomposition, making its least palette size finite.",
+      "definitions": "Every finite even cycle decomposition can assign a distinct colour to each cycle, making the coloured existence condition equivalent.",
+      "dependencies": "The finite graph and locally defined decomposition predicate suffice to express the existence condition.",
+      "hypotheses": "The graph is finite, and each simple even cycle is nonempty, so an edge partition contains only finitely many cycles.",
+      "nonvacuity": "The conjunction requires a real decomposition in addition to excluding all decompositions of a particular palette size.",
+      "quantifiers": "At least one natural palette size permits a coloured decomposition of the edge set of the witness.",
+      "scope_and_credit": "Question Two explicitly says admitting an ecd. This qualifier is part of both original cases on page nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower bound is inclusive and allows witnesses whose minimum is exactly five or greater than five.",
+      "clause": "minimum-palette",
+      "conclusion": "Excluding palette size four is equivalent to requiring the minimum feasible size to be at least five.",
+      "definitions": "Unused colours allow a palette of size at most four to inject into the four-colour palette. The injection preserves and reflects equality between colours assigned to cycles.",
+      "dependencies": "Palette monotonicity follows by composing the colour assignment with an injection and keeping all cycles unchanged.",
+      "hypotheses": "At least one palette is feasible, so the set of feasible natural sizes has a least element.",
+      "nonvacuity": "The feasibility conjunct excludes the paper’s infinite-index convention for graphs without an even cycle decomposition.",
+      "quantifiers": "The existential palette and the negation for palette size four refer to the same fixed graph and edge set.",
+      "scope_and_credit": "The index definition on page two and the degree-six threshold in Question Two on page nine are both respected.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "203c9414ba2e54bfbe0f68a259b1eb542dca5c95f313b2190b2d774bba8ef41f",
+  "repository": "lean4human/L4H-20261209-123620-2914-DikoMazakSixRegularECDIndex",
+  "reviewer_operation": "site-review-1y-awOOBfuCw7dw9ZFQdUuUXTQSlqdT9LNcOIx3D6bs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section Four, page nine, poses the degree-six existence question with the inclusive threshold of five. Section One, pages one and two, supplies the connectedness convention, even cycle partition, colouring rule and definition of the index. Relabelling the finite vertices by their order gives the Lean graph presentation. Strictly increasing endpoint pairs and adjacency equivalence identify its edges exactly. Injective cyclic words of even length recover the simple even cycles, and the equality of the union and pairwise disjointness enforce coverage once per edge. Disjointness within each colour class matches the paper. Every finite even cycle partition admits a finite palette by assigning each cycle a separate colour. The existence requirement makes the index finite. An injection into a palette of size four preserves which cycles have equal colours, so excluding that palette on the same graph is equivalent to an index of at least five. The degree-four case has its own catalogue entry.",
+  "source_digest": "3f1f32e4269771ca8735934702188e5f696afae100f893f0520857c95d1e916f",
+  "target_id": "proposition"
+}
