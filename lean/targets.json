@@ -24,6 +24,30 @@
           "value": "一个肯定答案将给出六正则图，其偶圈分解所需的最少颜色数比度数给出的下界三至少多二。"
         }
       },
+      "review": {
+        "boundary_cases": "Connectedness gives a vertex and six distinct neighbours require at least seven vertices. The degree condition gives three edges per vertex in the total edge count, so even cycle coverage also forces even order. A simple even cycle has length at least four. Empty colour classes are permitted.",
+        "correspondence": {
+          "conclusion": "For the same witness, every coloured even cycle decomposition needs at least five colours. The target expresses this by retaining existence and excluding a decomposition with a palette of size four.",
+          "correspondence": "The finite vertices may be relabelled by their number, undirected edges are stored with increasing endpoints, and each simple even cycle becomes an injective cyclic word. The union, disjointness, and colour clauses recover the paper’s partition and colour rules.",
+          "definitions": "Section One, pages one and two, defines a cycle as a connected two-regular subgraph, a decomposition as a partition of all edges, and the index as the smallest palette size permitting vertex-disjoint cycles in each colour class.",
+          "hypotheses": "The witness is a finite connected simple undirected graph with exactly six neighbours at every vertex, and it admits an even cycle decomposition. Connectedness follows the convention on page one.",
+          "reviewer": "site-review-1y-awOOBfuCw7dw9ZFQdUuUXTQSlqdT9LNcOIx3D6bs",
+          "scope": "The paired alternatives at the end of Section Four are independent existence questions. The word respectively pairs degree six with threshold five and degree four with threshold four. The frozen target takes the degree-six case and ranges over all finite orders.",
+          "source_statement": "Page nine, Section Four, Question Two of the first arXiv version asks whether there is a simple four- or six-regular graph admitting an even cycle decomposition with index at least four or five, respectively."
+        },
+        "dependencies": "The target uses Mathlib finite sets, finite rotations and simple graphs. It expresses the source mathematics directly. The later Trureturing declaration is the proof citation for the existential claim.",
+        "domains": "The witness ranges over all finite orders. Each vertex belongs to a finite index type, the graph has symmetric loopless adjacency, and cycle lengths, counts and palette sizes are natural numbers.",
+        "evidence": {
+          "audit_sha256": "c9756af8497850f12eda52d2f487a6c18cebe811bf943ef77a9cba6d9de579a9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "203c9414ba2e54bfbe0f68a259b1eb542dca5c95f313b2190b2d774bba8ef41f"
+        },
+        "nonvacuity": "The existence conjunct requires an actual edge partition, and the nonempty regular graph requires a nonempty cycle family. Hence a graph without an even cycle decomposition cannot satisfy the threshold.",
+        "preparer": "site-publication-107a3303f72135e9705db40c78fee7d8f3d0e815",
+        "reviewer": "site-review-1y-awOOBfuCw7dw9ZFQdUuUXTQSlqdT9LNcOIx3D6bs",
+        "source_sha256": "3f1f32e4269771ca8735934702188e5f696afae100f893f0520857c95d1e916f",
+        "target_digest": "5bdbdb6b040395deec462467438d644fcca7b5e1c0e26a3072ef7e0198750484"
+      },
       "source": {
         "authors": [
           "Alex Diko",
@@ -35,7 +59,7 @@
         "revision": "107a3303f72135e9705db40c78fee7d8f3d0e815",
         "sha256": "3f1f32e4269771ca8735934702188e5f696afae100f893f0520857c95d1e916f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5bdbdb6b040395deec462467438d644fcca7b5e1c0e26a3072ef7e0198750484"
     }
   }
